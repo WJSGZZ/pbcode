@@ -247,7 +247,8 @@ An unregistered field in the annotation range: decoding succeeds with everything
 ## 11. Privacy
 
 - A code holds the exact cast time and, for Da Liuren, possibly a longitude — together they can say where someone was and when. Longitude is kept only to the 0.01° charting needs.
-- Full codes carry the question. PBlossom's Copy PBC, share links and export-image QR codes all use the full code, so a shared cast shows its question.
+- Full codes carry the question, tags and feedback. **Anything sent to other people uses the identity code**: PBlossom's share links and export-image QR codes carry only the cast, while Copy PBC and export-all keep everything for the owner's backups. Other implementations should split by purpose the same way rather than ask users each time.
+- Before publishing a collection for research, drop questions and custom tags (they can name people or private matters) and note lines; keep the cast, built-in tags and feedback.
 - A code is not a secret. Anyone can make one; never use it as a credential.
 
 ## 12. Using it
