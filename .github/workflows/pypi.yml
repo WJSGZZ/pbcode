@@ -1,0 +1,36 @@
+# 推送 v* 标签时把 python/ 发布到 PyPI（也可在 Actions 页手动运行）。
+# 用 PyPI 的可信发布（Trusted Publishing）：不存任何令牌。
+# 一次性设置：pypi.org → Account settings → Publishing → Add a new pending publisher → GitHub，
+# 填 PyPI Project Name = pbcode，Owner = WJSGZZ，Repository name = pbcode，Workflow name = pypi.yml，Environment name = pypi。
+name: pypi
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: astral-sh/setup-uv@v6
+      - name: 测试（含与 JS 版的随机比对）
+        working-directory: python
+        run: uv run --isolated --python 3.12 --with pytest --with-editable . pytest -q
+      - name: 版本要和 package.json 一致
+        run: |
+          py=$(grep -m1 '^version' python/pyproject.toml | cut -d'"' -f2)
+          js=$(node -p "require('./package.json').version")
+          test "$py" = "$js"
+      - name: 打包
+        working-directory: python
+        run: uv build
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist/
