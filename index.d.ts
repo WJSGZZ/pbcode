@@ -1,4 +1,4 @@
-// Types for pbcode — the PBC (PB1) reference implementation. See SPEC.md.
+// Types for @wjsgzz/pbcode — the PBC (PB1) reference implementation. See SPEC.md.
 
 export type Method = 'meihua' | 'xiaoliuren' | 'liuren'
 export type Branch = '子' | '丑' | '寅' | '卯' | '辰' | '巳' | '午' | '未' | '申' | '酉' | '戌' | '亥'

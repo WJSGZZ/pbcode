@@ -27,11 +27,11 @@ PB100-0G208-5VV2D-BC8D0-C1G62-0510Q-D68
 ## 快速开始
 
 ```bash
-npm install pbcode
+npm install @wjsgzz/pbcode
 ```
 
 ```js
-const pbc = require('pbcode')
+const pbc = require('@wjsgzz/pbcode')
 
 const code = pbc.encode({
   method: 'meihua',

@@ -256,10 +256,10 @@ PB1000G2085VV2DBC8D0C1G620580CEHFWSWTPA3TCXMBMAZ5F8GEYY9E4DX21VVT5ZGX0G20J30410S
 
 ## 12. 在别的程序里使用
 
-参考实现是一个 CommonJS 文件，不依赖其他文件。可以从 npm 安装（`npm install pbcode`），也可以直接复制 [`index.js`](index.js)：
+参考实现是一个 CommonJS 文件，不依赖其他文件。可以从 npm 安装（`npm install @wjsgzz/pbcode`），也可以直接复制 [`index.js`](index.js)：
 
 ```js
-const pbc = require('pbcode')
+const pbc = require('@wjsgzz/pbcode')
 
 // 编码：time 是钟面时间
 const code = pbc.encode({ method: 'meihua', time: { y: 2026, mo: 12, d: 10, h: 14, mi: 3, s: 27 }, numbers: [3, 8, 5] })

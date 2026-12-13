@@ -27,11 +27,11 @@ Many casts go in a **collection** — a plain text file, one code per line, `#` 
 ## Quick start
 
 ```bash
-npm install pbcode
+npm install @wjsgzz/pbcode
 ```
 
 ```js
-const pbc = require('pbcode')
+const pbc = require('@wjsgzz/pbcode')
 
 const code = pbc.encode({
   method: 'meihua',
