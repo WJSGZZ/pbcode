@@ -50,6 +50,8 @@ pbc.decode('pb100-0g208-5vv2d-bc8d0-c1g62-0510q-d68').cast
 
 照着 [SPEC.zh.md](SPEC.zh.md) 写，再跑一遍 [`test/`](test/) 里的 JSON 样例：10 条固定样例、18 条必须拒收、1 条必须跳过。全部通过，就是一个合格的 PBC 实现。
 
+Python 版在 [`python/`](python/) 目录：同一套样例全部通过，并和 JavaScript 版逐个比对过几千个随机卦和抄错的卦码，结果一致。
+
 ## 谁在用
 
 - [PBlossom](https://github.com/WJSGZZ/PBlossom)：网页版梅花易数和六壬排盘。复制 PBC、分享链接、导出图上的二维码都是 PBC。

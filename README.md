@@ -50,6 +50,8 @@ Not using npm? Copy [`index.js`](index.js); it is plain CommonJS with TypeScript
 
 Follow [SPEC.md](SPEC.md) and run the JSON vectors in [`test/`](test/): 10 fixed codes, 18 that must be rejected, 1 that must be skipped. If it passes them, it speaks PBC.
 
+A Python port lives in [`python/`](python/). It passes the same vectors and agrees with the JavaScript version on thousands of random casts and corrupted codes.
+
 ## Used by
 
 - [PBlossom](https://github.com/WJSGZZ/PBlossom) — Meihua and Liuren charts on the web. Copy PBC, share links and QR codes on exported images all carry PBC.

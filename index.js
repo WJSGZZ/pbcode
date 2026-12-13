@@ -11,12 +11,15 @@ const CHECK_LEN = 6
 const MAX_UVARINT_BYTES = 9
 
 // 方法登记表（§3.3）
+// 按名字查的表不带原型：否则标签叫 toString、方法叫 constructor 时会查到对象自带的函数（Python 移植时发现）
+function lookup(o) { return Object.assign(Object.create(null), o) }
+
 const METHODS = {
   1: { name: 'meihua', required: [1, 3], allowed: [1, 2, 3] },
   2: { name: 'xiaoliuren', required: [1], allowed: [1, 2, 3] },
   3: { name: 'liuren', required: [1], allowed: [1, 2, 4, 5] },
 }
-const METHOD_ID = { meihua: 1, xiaoliuren: 2, liuren: 3 }
+const METHOD_ID = lookup({ meihua: 1, xiaoliuren: 2, liuren: 3 })
 
 // 字段号（§3.1、§3.2）
 const F = { METHOD: 0, TIME: 1, OFFSET: 2, NUMBERS: 3, LONGITUDE: 4, LIUREN_OVERRIDES: 5, QUESTION: 64, TAGS: 65, CUSTOM_TAG: 66, ACCURACY: 67 }
@@ -30,10 +33,10 @@ const MAX_TAGS = 3
 // 标签位的永久顺序，不随 tags.js 的展示顺序变
 // 第 2 位原名“财运”，2026-12-10 改名“钱财”，位的含义不变；编码时旧名照样落在第 2 位
 const TAG_BITS = ['感情', '事业', '钱财', '健康', '学业', '出行', '寻物']
-const TAG_ALIASES = { 财运: '钱财' }
+const TAG_ALIASES = lookup({ 财运: '钱财' })
 // 反馈（原名应验）：第 1、2、3 值依次是符合、部分、不符（原为挺准、半准、不准，2026-12-10 改名，含义不变）
 const ACCURACY = ['符合', '部分', '不符']
-const ACCURACY_ALIASES = { 挺准: '符合', 半准: '部分', 不准: '不符' }
+const ACCURACY_ALIASES = lookup({ 挺准: '符合', 半准: '部分', 不准: '不符' })
 const ZHI = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥']
 
 class CastCodeError extends Error {
