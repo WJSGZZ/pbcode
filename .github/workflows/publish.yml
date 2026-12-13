@@ -1,0 +1,26 @@
+# 推送 v* 标签（如 v1.0.1）时自动发布到 npm。
+# 用 npm 的“可信发布”（Trusted Publishing）：npm 直接认这个仓库的这个工作流，不存任何令牌，也不用每次过两步验证，
+# 发出去的包还会带“来源证明”（provenance），别人能看到它确实是从这个仓库构建的。
+# 一次性设置：npmjs.com → @wjsgzz/pbcode → Settings → Trusted Publisher → GitHub Actions，
+# 填 Organization or user = WJSGZZ，Repository = pbcode，Workflow filename = publish.yml。
+name: publish
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: npm test
+      - name: 标签要和 package.json 的版本一致
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - run: npm publish
