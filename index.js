@@ -451,6 +451,21 @@ function decode(text) {
 // 只取身份码：判断是不是同一卦用它
 function identityOf(text) { return decode(text).identity }
 
+// 卦例集（规范 §13）：每行一条卦码；空行、第一个非空白字符是 # 的说明行跳过；行内不能带说明。
+// 返回每条卦码一项：{ line（从 1 起的行号）, text（原文）, cast, code, identity }，解不开的是 { line, text, error }。
+// 解不开的行不影响其他行；怎么处理（跳过、报错）由调用方决定。
+function readCollection(text) {
+  const out = []
+  String(text == null ? '' : text).replace(/^﻿/, '').split(/\r\n|\r|\n/).forEach((raw, i) => {
+    const s = raw.trim()
+    if (!s || s.charAt(0) === '#' || s.charAt(0) === '＃') return
+    try { out.push(Object.assign({ line: i + 1, text: s }, decode(s))) } catch (err) {
+      out.push({ line: i + 1, text: s, error: err })
+    }
+  })
+  return out
+}
+
 // 显示用：每 5 个字符一个连字符
 function format(code, group) {
   const n = group || 5
@@ -553,6 +568,7 @@ module.exports = {
   encode,
   decode,
   identityOf,
+  readCollection,
   format,
   normalizeInput,
   toScene,

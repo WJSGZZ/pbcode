@@ -274,6 +274,30 @@ A cast object has `method` (`meihua`, `xiaoliuren`, `liuren`), `time` (`{ y, mo,
 
 To implement PBC in another language, follow §3–§8 and run the JSON vectors in [`test/`](test/). To register a new method or field, open an issue.
 
+## 13. Collections
+
+Many casts together make a collection: worked examples from the classics, your own recorded readings, cases someone else gathered. All of them can live in one kind of file, be merged and imported, and be studied in bulk.
+
+```text
+# Worked examples from the Meihua Yishu (illustration)
+PB100-0G208-5VV2D-BC8D0-C1G62-0510Q-D68
+
+# Readings, 2026
+PB1000G6085X34XKC8D0G1YSF010M1G4002V60FCS
+```
+
+- Plain text, UTF-8, optional BOM; LF, CRLF or CR line endings.
+- One code per line, canonical or display form; surrounding whitespace is ignored.
+- Blank lines are ignored. A line whose first non-whitespace character is `#` is a note for people and is skipped. Notes take a whole line; they cannot follow a code.
+- Suggested extension `.pbc`; `.txt` is fine.
+- Order is file order.
+- The same cast (same identity code) may appear more than once. When merging, deduplicate by identity code; how to combine annotations is up to the program.
+- A line that fails to decode affects only itself: report its line number and read the rest.
+
+The reference implementation's `readCollection(text)` reads by these rules, returning `{ line, text, cast, code, identity }` for each code and `{ line, text, error }` for a line that fails. See [`test/collection.pbc`](test/collection.pbc).
+
+PBlossom's "export all records" produces a collection, which can be imported back.
+
 ## References
 
 - Crockford Base32: https://www.crockford.com/base32.html

@@ -22,6 +22,8 @@ Divination apps tend to keep casts in their own formats, so usually the only thi
 
 Supported today: Meihua Yishu (梅花易数), Xiao Liuren (小六壬), Da Liuren (大六壬). Optional annotations: the question, up to 3 tags, feedback.
 
+Many casts go in a **collection** — a plain text file, one code per line, `#` for notes ([SPEC §13](SPEC.md#13-collections)) — so case libraries can be shared, merged and studied in bulk.
+
 ## Quick start
 
 ```bash

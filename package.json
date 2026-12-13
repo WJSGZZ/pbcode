@@ -4,7 +4,7 @@
   "description": "PBC (PBCode): a permanent, checksummed, one-line code for a divination cast — Meihua Yishu, Xiao Liuren and Da Liuren. Reference implementation of the PB1 format.",
   "main": "index.js",
   "types": "index.d.ts",
-  "files": ["index.js", "index.d.ts", "SPEC.md", "SPEC.zh.md", "test/vectors.json", "test/invalid.json", "test/skip.json"],
+  "files": ["index.js", "index.d.ts", "SPEC.md", "SPEC.zh.md", "test/vectors.json", "test/invalid.json", "test/skip.json", "test/collection.pbc"],
   "scripts": { "test": "node test/test.cjs" },
   "keywords": ["pbc", "pbcode", "divination", "meihua", "plum-blossom", "liuren", "xiaoliuren", "i-ching", "bech32m", "base32", "卦码", "梅花易数", "六壬"],
   "repository": { "type": "git", "url": "git+https://github.com/WJSGZZ/pbcode.git" },

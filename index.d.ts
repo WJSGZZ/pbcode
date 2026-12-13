@@ -40,6 +40,11 @@ export function encode(cast: Cast, options?: { identity?: boolean }): string
 export function decode(text: string): { cast: Cast; code: string; identity: string }
 /** The identity code: compare these to tell whether two codes are the same cast. */
 export function identityOf(text: string): string
+/** Read a collection (SPEC §13): one code per line; blank lines and lines starting with # are skipped. */
+export function readCollection(text: string): Array<
+  | { line: number; text: string; cast: Cast; code: string; identity: string; error?: undefined }
+  | { line: number; text: string; error: CastCodeError; cast?: undefined }
+>
 /** Display form: a hyphen every `group` characters (default 5). */
 export function format(code: string, group?: number): string
 /** The input clean-up of SPEC §8 (NFKC, uppercase, strip separators, O→0, I/L→1). */

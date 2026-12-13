@@ -29,6 +29,15 @@ skip.forEach((c) => {
   assert.strictEqual(pbc.decode(c.code).code, c.reencoded, c.id)
 })
 
+// Collection (SPEC §13): comments, blank lines, BOM, CRLF, display form, lowercase, a duplicate cast, one bad line.
+const col = pbc.readCollection(fs.readFileSync(path.join(__dirname, 'collection.pbc'), 'utf8'))
+assert.deepStrictEqual(col.map((r) => r.line), [3, 5, 6, 7, 8], 'collection line numbers')
+assert.strictEqual(col[0].code, vectors[0].code)
+assert.strictEqual(col[1].code, vectors[2].code)
+assert.strictEqual(col[2].identity, col[0].identity, 'annotated copy is the same cast')
+assert.ok(col[3].error instanceof pbc.CastCodeError && col[3].error.code === 'checksum', 'bad line reported, not thrown')
+assert.strictEqual(col[4].code, vectors[3].code)
+
 // The spec tables must list exactly the vector codes, in order.
 const codes = vectors.map((v) => v.code)
 ;[['SPEC.md', '### 10.1', '### 10.2'], ['SPEC.zh.md', '### 10.1', '### 10.2']].forEach(([file, from, to]) => {
@@ -38,4 +47,4 @@ const codes = vectors.map((v) => v.code)
   assert.ok(text.includes('00 01 01 01 05 de c4 d5 b1 0d 03 03 03 08 05'), `${file} §9 bytes out of sync`)
 })
 
-console.log(`pbcode: ${vectors.length} vectors, ${invalid.length} rejections, ${skip.length} skip case — all pass`)
+console.log(`pbcode: ${vectors.length} vectors, ${invalid.length} rejections, ${skip.length} skip case, collection — all pass`)
