@@ -1,0 +1,95 @@
+{
+  "note": "Every one of these must be rejected. error is the reference implementation's CastCodeError.code; other implementations only need to reject.",
+  "cases": [
+    {
+      "id": "non-minimal-uvarint",
+      "code": "PB1000G2085VV2DBC8DGC0060R80MHYE5E0",
+      "error": "noncanonical"
+    },
+    {
+      "id": "duplicate-field",
+      "code": "PB1000G2085VV2DBC8D042XXH6NP46G60R3102GCWRN0Z",
+      "error": "noncanonical"
+    },
+    {
+      "id": "descending-fields",
+      "code": "PB1000G20R30C40A085VV2DBC8DSY0WVQ",
+      "error": "noncanonical"
+    },
+    {
+      "id": "default-offset-written",
+      "code": "PB1000G2085VV2DBC8D081C01R30C1GG18W2STMW",
+      "error": "noncanonical"
+    },
+    {
+      "id": "nonzero-padding",
+      "code": "PB1000G2085VV2DBC8D0C1G62051E6F49R",
+      "error": "noncanonical"
+    },
+    {
+      "id": "text-not-nfc",
+      "code": "PB1000G2085VV2DBC8D0C1G6205801PBK41AHRMPB",
+      "error": "noncanonical"
+    },
+    {
+      "id": "text-surrounding-space",
+      "code": "PB1000G2085VV2DBC8D0C1G6205802J1TCQNRG02EBT6X",
+      "error": "noncanonical"
+    },
+    {
+      "id": "question-too-long",
+      "code": "PB1000G2085VV2DBC8D0C1G620581EYK5XEX6BTXTCQNVMSFBQ9JYQEK5XEX6BTXTCQNVMSFBQ9JYQEK5XEX6BTXTCQNVMSFBQ9JYQEK5XEX6BTXTCQNVMSFBQ9JYQEK5XEX6BTXTCQNVMSFBQ9JYQEK5XEX6BTXTCQNVMSFBQ9JYQEK5XECW6PE9",
+      "error": "too-long"
+    },
+    {
+      "id": "builtin-tag-as-custom",
+      "code": "PB1000G2085VV2DBC8D0C1G6205883E9EMBWJW9MKP0CF9",
+      "error": "noncanonical"
+    },
+    {
+      "id": "too-many-tags",
+      "code": "PB1000G2085VV2DBC8D0C1G6205840GY4BTTQ2",
+      "error": "too-many"
+    },
+    {
+      "id": "empty-tag-bitmap",
+      "code": "PB1000G2085VV2DBC8D0C1G6205840G0KHNB0V",
+      "error": "noncanonical"
+    },
+    {
+      "id": "unknown-identity-field",
+      "code": "PB1000G2085VV2DBC8D0C1G62050R0G2G1JK9Z",
+      "error": "unsupported"
+    },
+    {
+      "id": "reserved-field-128",
+      "code": "PB1000G2085VV2DBC8D0C1G6205G00G2081MHR6K",
+      "error": "unsupported"
+    },
+    {
+      "id": "field-not-used-by-method",
+      "code": "PB1000G2085VV2DBC8D0C1G62050G1YSF01EJ8GTV",
+      "error": "field"
+    },
+    {
+      "id": "missing-required-field",
+      "code": "PB1000G2085VV2DBC8DV5ZRC8",
+      "error": "field"
+    },
+    {
+      "id": "unknown-method",
+      "code": "PB1000GJ085VV2DBC8D7BD3MM",
+      "error": "unsupported"
+    },
+    {
+      "id": "bad-checksum",
+      "code": "PB1000G2085VX2DBC8D0C1G620510QD68",
+      "error": "checksum"
+    },
+    {
+      "id": "unknown-version",
+      "code": "PB2000G2085VV2DBC8D0C1G62059V6T13",
+      "error": "version"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "note": "Unknown annotation fields (64-111) must be skipped on decode and dropped on re-encode.",
+  "cases": [
+    {
+      "id": "unknown-annotation-field-90",
+      "code": "PB1000G2085VV2DBC8D0C1G6205B81G20G3CPKH9Q",
+      "reencoded": "PB1000G2085VV2DBC8D0C1G620510QD68"
+    }
+  ]
+}

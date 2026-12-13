@@ -1,0 +1,234 @@
+{
+  "format": "PB1",
+  "note": "Frozen 2026-12-10. Every implementation must encode each input to exactly this code and decode it back to the same input. time is local wall-clock time; offset defaults to 480 (UTC+8).",
+  "vectors": [
+    {
+      "id": "meihua-basic",
+      "input": {
+        "method": "meihua",
+        "time": {
+          "y": 2026,
+          "mo": 12,
+          "d": 10,
+          "h": 14,
+          "mi": 3,
+          "s": 27
+        },
+        "numbers": [
+          3,
+          8,
+          5
+        ]
+      },
+      "code": "PB1000G2085VV2DBC8D0C1G620510QD68",
+      "identity": "PB1000G2085VV2DBC8D0C1G620510QD68",
+      "display": "PB100-0G208-5VV2D-BC8D0-C1G62-0510Q-D68",
+      "hex": "0001010105dec4d5b10d0303030805"
+    },
+    {
+      "id": "meihua-annotated",
+      "input": {
+        "method": "meihua",
+        "time": {
+          "y": 2026,
+          "mo": 12,
+          "d": 10,
+          "h": 14,
+          "mi": 3,
+          "s": 27
+        },
+        "numbers": [
+          3,
+          8,
+          5
+        ],
+        "question": "这次面试能不能过",
+        "tags": [
+          "事业"
+        ],
+        "accuracy": "部分"
+      },
+      "code": "PB1000G2085VV2DBC8D0C1G620580CEHFWSWTPA3TCXMBMAZ5F8GEYY9E4DX21VVT5ZGX0G20J30410S4WA6C",
+      "identity": "PB1000G2085VV2DBC8D0C1G620510QD68",
+      "display": "PB100-0G208-5VV2D-BC8D0-C1G62-0580C-EHFWS-WTPA3-TCXMB-MAZ5F-8GEYY-9E4DX-21VVT-5ZGX0-G20J3-0410S-4WA6C",
+      "hex": "0001010105dec4d5b10d03030308054018e8bf99e6aca1e99da2e8af95e883bde4b88de883bde8bf87410102430102"
+    },
+    {
+      "id": "liuren-overrides",
+      "input": {
+        "method": "liuren",
+        "time": {
+          "y": 2026,
+          "mo": 12,
+          "d": 10,
+          "h": 23,
+          "mi": 15,
+          "s": 0
+        },
+        "longitude": 120.86,
+        "overrides": {
+          "monthGeneral": "丑",
+          "hourBranch": null,
+          "nobleMode": "night"
+        }
+      },
+      "code": "PB1000G6085X34XKC8D0G1YSF010M1G4002V60FCS",
+      "identity": "PB1000G6085X34XKC8D0G1YSF010M1G4002V60FCS",
+      "display": "PB100-0G608-5X34X-KC8D0-G1YSF-010M1-G4002-V60FC-S",
+      "hex": "0001030105e8c9d9b10d0403ecbc010503020002"
+    },
+    {
+      "id": "xiaoliuren-time",
+      "input": {
+        "method": "xiaoliuren",
+        "time": {
+          "y": 2026,
+          "mo": 2,
+          "d": 17,
+          "h": 0,
+          "mi": 30,
+          "s": 0
+        }
+      },
+      "code": "PB1000G4085J3D9V68DKQREZ0",
+      "identity": "PB1000G4085J3D9V68DKQREZ0",
+      "display": "PB100-0G408-5J3D9-V68DK-QREZ0",
+      "hex": "000102010590da9d990d"
+    },
+    {
+      "id": "xiaoliuren-numbers",
+      "input": {
+        "method": "xiaoliuren",
+        "time": {
+          "y": 2026,
+          "mo": 2,
+          "d": 17,
+          "h": 0,
+          "mi": 30,
+          "s": 0
+        },
+        "numbers": [
+          7,
+          0,
+          12345
+        ]
+      },
+      "code": "PB1000G4085J3D9V68D0C20E05SC0J6DQJN",
+      "identity": "PB1000G4085J3D9V68D0C20E05SC0J6DQJN",
+      "display": "PB100-0G408-5J3D9-V68D0-C20E0-5SC0J-6DQJN",
+      "hex": "000102010590da9d990d03040700b960"
+    },
+    {
+      "id": "liuren-dst",
+      "input": {
+        "method": "liuren",
+        "time": {
+          "y": 1988,
+          "mo": 7,
+          "d": 1,
+          "h": 10,
+          "mi": 0,
+          "s": 0
+        },
+        "offset": 540
+      },
+      "code": "PB1000G6085R25DQB04081BG20REKEHY",
+      "identity": "PB1000G6085R25DQB04081BG20REKEHY",
+      "display": "PB100-0G608-5R25D-QB040-81BG2-0REKE-HY",
+      "hex": "0001030105c08adbac040202b808"
+    },
+    {
+      "id": "meihua-bce",
+      "input": {
+        "method": "meihua",
+        "time": {
+          "y": -500,
+          "mo": 3,
+          "d": 1,
+          "h": 6,
+          "mi": 0,
+          "s": 0
+        },
+        "numbers": [
+          1,
+          2,
+          3
+        ]
+      },
+      "code": "PB1000G2086QZNF7PE40G1G60820C53HZ0N",
+      "identity": "PB1000G2086QZNF7PE40G1G60820C53HZ0N",
+      "display": "PB100-0G208-6QZNF-7PE40-G1G60-820C5-3HZ0N",
+      "hex": "0001010106bfeaf3d9c4040303010203"
+    },
+    {
+      "id": "meihua-year0",
+      "input": {
+        "method": "meihua",
+        "time": {
+          "y": 0,
+          "mo": 2,
+          "d": 29,
+          "h": 12,
+          "mi": 0,
+          "s": 0
+        },
+        "numbers": [
+          0,
+          0,
+          0
+        ]
+      },
+      "code": "PB1000G2086ZYNB14PF0C1G6000008PH8NM",
+      "identity": "PB1000G2086ZYNB14PF0C1G6000008PH8NM",
+      "display": "PB100-0G208-6ZYNB-14PF0-C1G60-00008-PH8NM",
+      "hex": "0001010106ffaab092cf030303000000"
+    },
+    {
+      "id": "liuren-west",
+      "input": {
+        "method": "liuren",
+        "time": {
+          "y": 2000,
+          "mo": 1,
+          "d": 1,
+          "h": 0,
+          "mi": 0,
+          "s": 0
+        },
+        "longitude": -73.99,
+        "overrides": {
+          "monthGeneral": "亥",
+          "hourBranch": "子",
+          "nobleMode": "day"
+        }
+      },
+      "code": "PB1000G6085G27EN1G70G1CTWR50C60208HXFWB4",
+      "identity": "PB1000G6085G27EN1G70G1CTWR50C60208HXFWB4",
+      "display": "PB100-0G608-5G27E-N1G70-G1CTW-R50C6-0208H-XFWB4",
+      "hex": "0001030105808eea86070402cd7305030c0101"
+    },
+    {
+      "id": "xiaoliuren-custom-tags",
+      "input": {
+        "method": "xiaoliuren",
+        "time": {
+          "y": 2026,
+          "mo": 5,
+          "d": 5,
+          "h": 5,
+          "mi": 5,
+          "s": 5
+        },
+        "tags": [
+          "考研",
+          "寻物",
+          "感情"
+        ]
+      },
+      "code": "PB1000G4085GBNCQ7RD840M2GG6X2087SX0JG5D48MH",
+      "identity": "PB1000G4085GBNCQ7RDNT5YYF",
+      "display": "PB100-0G408-5GBNC-Q7RD8-40M2G-G6X20-87SX0-JG5D4-8MH",
+      "hex": "000102010582eacb9f0d4101414206e88083e7a094"
+    }
+  ]
+}
