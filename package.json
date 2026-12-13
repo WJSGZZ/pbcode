@@ -1,6 +1,6 @@
 {
   "name": "@wjsgzz/pbcode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "PBC (PBCode): a permanent, checksummed, one-line code for a divination cast — Meihua Yishu, Xiao Liuren and Da Liuren. Reference implementation of the PB1 format.",
   "main": "index.js",
   "types": "index.d.ts",
